@@ -1,3 +1,5 @@
+### Main Goal
+
 The main goal of my individual project is to design and build a [*Bop It*](https://en.wikipedia.org/wiki/Bop_It)-style handheld game that has additional features to add complexity.
 
 The main features I intend to implement, along with the associated *Bop It* command (if applicable), are:
@@ -10,7 +12,7 @@ Additionally, the device must generate random sequences to choose the next requi
 
 The device must also keep track of how many commands the user has completed correctly, and when user fails a command, it will use an LCD display to inform the user that the game has ended and show them the score.
 
-#### Additional Features
+### Additional Features
 
 The following additional features could be added if I have time:
 - The "Spin It" command (possibly as a rotary encoder to detect free rotation)
