@@ -10,7 +10,7 @@ The main features I intend to implement, along with the associated *Bop It* comm
 
 Additionally, the device must generate random sequences to choose the next required activity, as well as means to communicate to the user which command should be performed.  Initially, this will take the form of an LCD display.
 
-The device must also keep track of how many commands the user has completed correctly, and when user fails a command, it will use an LCD display to inform the user that the game has ended and show them the score.
+The device must also keep track of how many commands the user has completed correctly, and when user fails a command, it will use the LCD display to inform the user that the game has ended and show them the score.
 
 ### Additional Features
 
