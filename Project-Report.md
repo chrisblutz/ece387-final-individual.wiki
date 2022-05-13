@@ -1,5 +1,17 @@
 This report for ECE 387 (Embedded Systems) is for the final project, which was to design a children's toy and prototype it.  For my toy, I chose to implement a version of the [Bop It](https://hasbrogaming.hasbro.com/en-us/product/bop-it-electronic-game:308B6AC0-BBE7-4211-AFFD-EF0E953E5080) toy by Hasbro.
 
+## How the Game Works
+
+Bop It is a relatively simple game to play.  The player must perform one of four actions when prompted by the game, and if they wait too long or perform the wrong action, the game ends.  At the end of the game, the number of actions the player successfully performed becomes their score.
+
+The four different actions that can be produced by the game are:
+- "Bop It" - for this action, the player must press the red button on the left of the game
+- "Pull It" - for this action, the player must press the blue button on the right of the game (this is intended to be a pulling action, but I wasn't able to find a mechanism that allowed for that)
+- "Twist It" - for this action, the player must twist the potentiometer to the left or right (opposite of its current direction)
+- "Turn It" - for this action, the player must flip the device over 180 degrees in their hands (so the "Pull It" button will be in the left hand, instead of the right hand)
+
+See the **Demonstration** section for a video showing the game in action.
+
 ## Design Details
 
 The Bop It toy that I built consists of two breadboards sandwiched together with components on both sides, to simulate the handheld original toy.
@@ -24,6 +36,12 @@ Each of these are detailed in their own section below.  To better understand how
 
 The Arduino Mega serves as the brain for the toy, and it handles all of the logic for the game, including generating random actions, checking if the correct action has been performed, and tracking the score for the game so far.
 
+<PICTURE - ARDUINO MEGA>
+
+#### Random Number Generation
+
+To ensure the order of actions requested by the game is not identical each time the game is played, a different random seed is needed each time the game starts.  To generate this random seed, I used the Arduino-recommended method [here](https://www.arduino.cc/reference/en/language/functions/random-numbers/randomseed/), which involves performing an analog read on an unconnected pin.  Since an analog read will produce a value from 0 to 1023, I read from two different pins in the game and multiply their values together (to produce many more potential seed values).
+
 ### "Bop It!" Button
 
 The "Bop It!" button (the red one on the left side of the board) is the button that needs to be pressed when the "Bop It!" action appears on the LCD screen.  It activates when pressed, and must be released before it will trigger again.  It is also debounced to prevent a single button press triggering multiple press actions.  This press/release action is required to avoid a single button press triggering multiple actions (which could result in the game failing since the following actions will mark the "Bop It!" button as an incorrect input).
@@ -42,12 +60,35 @@ It is connected to digital pin 43 on the Arduino Mega.
 
 ### "Twist It!" Potentiometer
 
+The potentiometer on the right of the device serves as the action point for the "Twist It!" action.  The values from the potentiometer are broken down into two "zones" for the game logic, which are represented by analog values less than or equal to 512 and those greater than 512.  For the "Twist It!" action, the potentiometer must be twisted into the zone it is *not* currently in (so if it's twisted left, it must be twisted right more than halfway, and vice versa).
+
+It is connected to analog pin A8 on the Arduino Mega.
+
+<PICTURE - TWIST IT POTENTIOMETER>
 
 ### 16x2 LCD Screen
 
+The LCD screen is used as the primary user interface for the game.  During the game, the LCD displays the actions that the user must perform, and after the game ends, it displays the user's score.
+
+One complication for the LCD is that it is upside down to the user when the device has been turned (per the "Turn It!" action), so I had to use the LCD library's ability to store custom characters to create upside-down versions of existing characters.  Since the library can only store 8 custom characters, I had to limit the number of total characters in the action words to make sure I could flip all of the necessary characters.  Some characters, like S or O, are the same upside-down as right-side up, so they didn't need to be flipped, increasing the total character count.
+
+The LCD is connected to pins 22-34 on the Arduino Mega.
+
+<PICTURE - LCD SCREEN>
 
 ### MPU6050 Gyroscope Unit
 
+The gyroscope (I used the [MPU6050](https://www.amazon.com/dp/B0151GI5VI)) is used to detect 180-degree rotations of the device within the game.  On the hardware level, the gyroscope detects acceleration and rotation (I only use rotation), and reports it to the Arduino.  Using the MPU6050 library (see the **Libraries and References Used** section for details), I converted the input packets to quaternion rotations (4-dimensional vectors that represent 3-dimensional rotations in space, see [here](https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation) for more details) and then to yaw/pitch/roll angles (like an aircraft would use).  Since I wanted rotation around the Z axis (the axis extending directly up from the device) to perform the turns, I used the yaw value to determine how far the device had been spun.
+
+The gyroscope communicates with the board on I2C, so it is connected to the SCL and SDA lines on the Arduino Mega.
+
+<PICTURE - GYROSCOPE>
+
+## Design Process
+
+To design the device, I integrated one of the components at a time, determining the best way to achieve the functionality for that piece (e.g., a button or potentiometer) before integrating it into the logic for the game.  For the gyroscope, since I'd never worked with a gyroscope before, I wrote a few testing programs to get a feel for how the gyroscope operates and how I could use the various data points it sends to determine when specific rotations have been performed.
+
+Additionally, the device was initially built using long jumper wires, which made it easy to swap things in and out, but made it very hard to actually play the game (as the wires would get in the way).  So after I had finalized the logic and layout of the game, I replaced all of the jumper wires with wires that laid flat on the breadboards, making the whole device much more manageable in the hand.
 
 ## Demonstration
 
@@ -57,7 +98,9 @@ The following video demonstrates the gameplay for the toy:
 
 ## Libraries and References Used
 
+For the buttons, potentiometer, and LCD, I used a combination of ECE 387 labs from earlier this semester (mostly for circuit design) and the [LCD library](https://www.arduino.cc/reference/en/libraries/liquidcrystal/) built in to Arduino to control the LCD screen.
 
+For the gyroscope, I used [this library](https://www.arduino.cc/reference/en/libraries/mpu6050/) by ElectronicCats.  It provides an interface to the raw data from the gyroscope and to the DMP (digital motion processor) on board the chip.  I used the examples provided by the library author [here](https://github.com/ElectronicCats/mpu6050/blob/master/examples/MPU6050_DMP6/MPU6050_DMP6.ino) as a starting point for my gyroscope code.
 
 ## How Is It Different?
 
