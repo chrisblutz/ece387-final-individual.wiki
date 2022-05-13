@@ -40,7 +40,7 @@ The following two images have the LCD removed for visibility, and have the data 
 
 The Arduino Mega serves as the brain for the toy, and it handles all of the logic for the game, including generating random actions, checking if the correct action has been performed, and tracking the score for the game so far.
 
-<PICTURE - ARDUINO MEGA>
+![Arduino Mega](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/arduino_mega.jpg)
 
 #### Random Number Generation
 
