@@ -34,7 +34,7 @@ The following two images have the LCD removed for visibility, and have the data 
 
 ![Front of device - no LCD](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/device_front_no_lcd.jpg)
 
-![Back of device](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/device reverse.jpg)
+![Back of device](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/device_reverse.jpg)
 
 ### Arduino Mega
 
