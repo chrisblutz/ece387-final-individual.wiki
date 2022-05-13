@@ -16,7 +16,7 @@ See the **Demonstration** section for a video showing the game in action.
 
 The Bop It toy that I built consists of two breadboards sandwiched together with components on both sides, to simulate the handheld original toy.
 
-<PICTURE - HELD TOY>
+![Device being held](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/device_held.jpg)
 
 There are 6 main components of the design, with each performing its own function.
 1. Arduino Mega
