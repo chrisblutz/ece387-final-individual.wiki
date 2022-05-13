@@ -26,11 +26,15 @@ There are 6 main components of the design, with each performing its own function
 5. 16x2 LCD screen
 6. MPU6050 gyroscope unit
 
-Each of these are detailed in their own section below.  To better understand how all of the components are laid out on the boards, the following images show how the various components connect to the Arduino and each other
+Each of these are detailed in their own section below.  To better understand how all of the components are laid out on the boards, the following images show how the various components connect to the Arduino and each other.
 
-<PICTURE - FRONT CIRCUIT DIAGRAM>
+![Front of device](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/device_front.jpg)
 
-<PICTURE - BACK CIRCUIT DIAGRAM>
+The following two images have the LCD removed for visibility, and have the data connections to the Arduino marked so they are easier to follow on both sides of the device.  Connections marked in blue are the buttons, those in green are the LCD data lines, those in yellow are the gyroscope data lines, and those in purple are the potentiometer data lines.
+
+![Front of device - no LCD](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/device_front_no_lcd.jpg)
+
+![Back of device](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/device reverse.jpg)
 
 ### Arduino Mega
 
@@ -48,7 +52,7 @@ The "Bop It!" button (the red one on the left side of the board) is the button t
 
 It is connected to digital pin 41 on the Arduino Mega.
 
-<PICTURE - BOP IT BUTTON>
+![Bop It button](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/bop_it_button.jpg)
 
 ### "Pull It!" Button
 
@@ -56,7 +60,7 @@ The "Pull It!" action is intended to be a pulling action, which would be similar
 
 It is connected to digital pin 43 on the Arduino Mega.
 
-<PICTURE - PULL IT BUTTON>
+![Pull It button](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/pull_it_button.jpg)
 
 ### "Twist It!" Potentiometer
 
@@ -64,7 +68,7 @@ The potentiometer on the right of the device serves as the action point for the 
 
 It is connected to analog pin A8 on the Arduino Mega.
 
-<PICTURE - TWIST IT POTENTIOMETER>
+![Twist It potentiometer](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/potentiometer.jpg)
 
 ### 16x2 LCD Screen
 
@@ -74,7 +78,7 @@ One complication for the LCD is that it is upside down to the user when the devi
 
 The LCD is connected to pins 22-34 on the Arduino Mega.
 
-<PICTURE - LCD SCREEN>
+![LCD screen](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/lcd.jpg)
 
 ### MPU6050 Gyroscope Unit
 
@@ -82,7 +86,7 @@ The gyroscope (I used the [MPU6050](https://www.amazon.com/dp/B0151GI5VI)) is us
 
 The gyroscope communicates with the board on I2C, so it is connected to the SCL and SDA lines on the Arduino Mega.
 
-<PICTURE - GYROSCOPE>
+![Gyroscope](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/gyroscope.jpg)
 
 ## Design Process
 
@@ -92,9 +96,7 @@ Additionally, the device was initially built using long jumper wires, which made
 
 ## Demonstration
 
-The following video demonstrates the gameplay for the toy:
-
-<VIDEO>
+Please see [this video](https://youtu.be/6KFlCF8bOq8) for a demonstration of the gameplay for the toy.  The video shows a full game from start to finish, with the game ending when I pressed an incorrect button.
 
 ## Libraries and References Used
 
