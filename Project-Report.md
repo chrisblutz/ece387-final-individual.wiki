@@ -36,6 +36,8 @@ The following two images have the LCD removed for visibility, and have the data 
 
 ![Back of device](https://github.com/chrisblutz/ece387-final-individual/blob/master/Images/device_reverse.jpg)
 
+The following sections detail the specific components, their functionality, and their connectivity back to the Arduino Mega.
+
 ### Arduino Mega
 
 The Arduino Mega serves as the brain for the toy, and it handles all of the logic for the game, including generating random actions, checking if the correct action has been performed, and tracking the score for the game so far.
